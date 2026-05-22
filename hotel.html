@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feo Tourist Hotel Booking</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(-45deg,#ff6b6b,#6bcBff,#6bff95,#ffd93d,#ff8fab,#845ef7);
+    background-size:400% 400%;
+    animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.page{
+    display:none;
+    width:100%;
+    height:100vh;
+    padding:20px;
+    color:white;
+}
+
+.active{
+    display:block;
+}
+
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.4);
+    padding:15px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h1{
+    font-size:30px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+    gap:40px;
+}
+
+.left{
+    width:45%;
+}
+
+.left h2{
+    font-size:60px;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px black;
+}
+
+.left p{
+    font-size:22px;
+    line-height:35px;
+}
+
+.box{
+    width:400px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff5722;
+    transform:scale(1.05);
+}
+
+.room-card{
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.room-card h3{
+    margin-bottom:10px;
+}
+
+.back-btn{
+    width:180px;
+    margin-top:20px;
+}
+
+.contact-box{
+    text-align:center;
+    line-height:40px;
+    font-size:22px;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.3);
+    animation:float 8s infinite linear;
+}
+
+.circle1{
+    width:120px;
+    height:120px;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    bottom:10%;
+    right:5%;
+}
+
+.circle3{
+    width:80px;
+    height:80px;
+    top:60%;
+    left:40%;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0px);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home">
+
+<nav>
+<h1>Feo Tourist Hotel</h1>
+<ul>
+<li><a onclick="showPage('home')">Home</a></li>
+<li><a onclick="showPage('rooms')">Rooms</a></li>
+<li><a onclick="showPage('booking')">Booking</a></li>
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<div class="left">
+<h2>Feo Hotel Booking</h2>
+<p>
+Welcome to Tourist Hotel Room Booking Management System.
+Enjoy Feo rooms, delicious food, swimming pool and best tourist service.
+</p>
+</div>
+
+<div class="box">
+<h2>Welcome</h2>
+<p style="text-align:center; line-height:35px; font-size:20px;">
+Click Rooms to view rooms,<br>
+Booking to reserve rooms,<br>
+Contact for hotel details.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- ROOMS PAGE -->
+<div class="page" id="rooms">
+
+<nav>
+<h1>Rooms</h1>
+</nav>
+
+<div class="container">
+<div class="box">
+
+<div class="room-card">
+<h3>AC Room</h3>
+<p>₹2000 / Day</p>
+</div>
+
+<div class="room-card">
+<h3>Non AC Room</h3>
+<p>₹1000 / Day</p>
+</div>
+
+<div class="room-card">
+<h3>Luxury Suite</h3>
+<p>₹5000 / Day</p>
+</div>
+
+<button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+
+</div>
+</div>
+</div>
+
+<!-- BOOKING PAGE -->
+<div class="page" id="booking">
+
+<nav>
+<h1>Booking</h1>
+</nav>
+
+<div class="container">
+
+<div class="box">
+<h2>Book Your Room</h2>
+
+<input type="text" placeholder="Enter Your Name">
+<input type="email" placeholder="Enter Email">
+<input type="tel" placeholder="Phone Number">
+
+<select>
+<option>Select Room Type</option>
+<option>AC Room</option>
+<option>Non AC Room</option>
+<option>Luxury Suite</option>
+</select>
+
+<input type="date">
+<input type="number" placeholder="Number of Days">
+
+<button>Book Now</button>
+
+<button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="contact">
+
+<nav>
+<h1>Contact</h1>
+</nav>
+
+<div class="container">
+
+<div class="box contact-box">
+<h2>Contact Details</h2>
+
+<p>📍 Feo Tourist Hotel, Tamil Nadu</p>
+<p>📞 +91 8056336326</p>
+<p>✉ feofeo2108@gmail.com</p>
+<p>🌐 www.feo hotel.com</p>
+
+<button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+function showPage(pageId){
+
+let pages = document.querySelectorAll('.page');
+
+pages.forEach(function(page){
+    page.classList.remove('active');
+});
+
+document.getElementById(pageId).classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
